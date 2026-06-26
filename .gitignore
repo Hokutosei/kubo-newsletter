@@ -6,4 +6,4 @@ __pycache__/
 static/
 history/
 .qoder/
-=2.9.9
+k8s/secret.yaml
