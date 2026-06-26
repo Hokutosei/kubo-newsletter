@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kubo Newsletter Generator</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- HTMX -->
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              yellow: '#FFCC00',
+              dark: '#0B0F19',
+              darker: '#050710',
+              slate: '#1E293B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #050710; }
+    /* Scrollbar styling */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0B0F19; }
+    ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    /* Loading spinner */
+    .htmx-indicator { display: none; }
+    .htmx-request .htmx-indicator { display: inline-block; }
+    .htmx-request.htmx-indicator { display: inline-block; }
+    /* Smooth transitions */
+    .nav-item { transition: all 0.15s ease; }
+    .nav-item:hover { background-color: rgba(255, 204, 0, 0.08); }
+    .nav-item.active { background-color: rgba(255, 204, 0, 0.12); border-left: 3px solid #FFCC00; }
+  </style>
+</head>
+<body class="font-sans text-slate-300 antialiased">
+  <div class="flex h-screen overflow-hidden">
+    
+    <!-- LEFT SIDEBAR NAV -->
+    <aside class="w-64 bg-[#080B14] border-r border-slate-800/60 flex flex-col shrink-0">
+      <!-- Logo / Brand -->
+      <div class="px-5 py-5 border-b border-slate-800/60">
+        <div class="flex items-center space-x-3">
+          <div class="w-9 h-9 bg-brand-yellow rounded-lg flex items-center justify-center font-black text-slate-950 text-sm shadow-lg shadow-brand-yellow/20">K</div>
+          <div>
+            <h1 class="text-sm font-bold text-white tracking-wide">Kubo Newsletter</h1>
+            <p class="text-[10px] text-slate-500 font-medium">AI-Powered Generator</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Navigation Menu -->
+      <nav class="flex-1 py-4 px-3 space-y-1">
+        <a href="#" 
+           hx-get="/partials/generator" 
+           hx-target="#main-content" 
+           hx-push-url="false"
+           class="nav-item active flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 cursor-pointer"
+           onclick="setActive(this)">
+          <svg class="w-4 h-4 text-brand-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+          <span>Generator</span>
+        </a>
+        
+        <a href="#" 
+           hx-get="/partials/history" 
+           hx-target="#main-content" 
+           hx-push-url="false"
+           class="nav-item flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 cursor-pointer"
+           onclick="setActive(this)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span>History</span>
+        </a>
+        
+        <a href="#" 
+           hx-get="/partials/settings" 
+           hx-target="#main-content" 
+           hx-push-url="false"
+           class="nav-item flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 cursor-pointer"
+           onclick="setActive(this)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+      
+      <!-- Footer -->
+      <div class="px-5 py-4 border-t border-slate-800/60">
+        <div class="flex items-center space-x-2">
+          <div class="w-2 h-2 bg-emerald-400 rounded-full"></div>
+          <span class="text-[10px] text-slate-500">Hexabase, Inc.</span>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 overflow-y-auto bg-[#050710]">
+      <div id="main-content" class="p-8">
+        <!-- Default content loaded via HTMX -->
+        <div hx-get="/partials/generator" hx-trigger="load" hx-swap="innerHTML"></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Set HTMX global timeout to 10 minutes for long-running LLM generation
+    htmx.config.timeout = 600000;
+
+    function setActive(el) {
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.remove('active');
+        item.classList.add('text-slate-400');
+        item.classList.remove('text-slate-300');
+      });
+      el.classList.add('active');
+      el.classList.remove('text-slate-400');
+      el.classList.add('text-slate-300');
+    }
+  </script>
+</body>
+</html>

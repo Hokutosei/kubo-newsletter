@@ -1,0 +1,76 @@
+<!-- Email Preview -->
+{% if success %}
+<div class="space-y-6">
+  
+  <!-- Meta Info -->
+  <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-5">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-8 h-8 bg-emerald-500/10 border border-emerald-500/20 rounded-lg flex items-center justify-center">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-sm font-medium text-white">Generation Complete</p>
+          <p class="text-xs text-slate-500">Campaign: <span class="text-brand-yellow font-mono">{{ campaign_name }}</span></p>
+        </div>
+      </div>
+      <span class="text-xs text-slate-600 font-mono">{{ image_paths|length }} infographic(s)</span>
+    </div>
+  </div>
+  
+  <!-- Subject Line -->
+  <div class="bg-slate-900/40 border border-slate-800 rounded-xl p-4">
+    <div class="flex items-center space-x-3">
+      <span class="text-xs text-slate-500 font-semibold uppercase tracking-wider">Subject</span>
+      <span class="text-sm text-white font-medium">{{ subject }}</span>
+    </div>
+  </div>
+  
+  <!-- Email Body Preview -->
+  <div class="bg-[#0B0F19] border border-slate-800 rounded-xl overflow-hidden">
+    <div class="px-5 py-3 border-b border-slate-800/60 flex items-center space-x-2">
+      <div class="w-2.5 h-2.5 bg-red-500/60 rounded-full"></div>
+      <div class="w-2.5 h-2.5 bg-amber-500/60 rounded-full"></div>
+      <div class="w-2.5 h-2.5 bg-emerald-500/60 rounded-full"></div>
+      <span class="text-[10px] text-slate-600 font-mono ml-2">email-preview.html</span>
+    </div>
+    <div class="p-8 max-w-2xl mx-auto">
+      <div class="prose prose-invert prose-sm max-w-none" style="color: #E2E8F0; font-family: 'Helvetica Neue', Helvetica, Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif; line-height: 1.8;">
+        {{ body_html | safe }}
+      </div>
+    </div>
+  </div>
+  
+  <!-- Infographic Thumbnails -->
+  {% if image_paths %}
+  <div class="bg-slate-900/40 border border-slate-800 rounded-xl p-5">
+    <p class="text-xs text-slate-500 font-semibold uppercase tracking-wider mb-4">Generated Infographics</p>
+    <div class="grid grid-cols-2 gap-4">
+      {% for img_path in image_paths %}
+      <div class="border border-slate-800 rounded-lg overflow-hidden bg-slate-950">
+        <img src="{{ img_path }}" alt="Infographic {{ loop.index0 }}" class="w-full h-auto" />
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  
+</div>
+{% else %}
+<!-- Error State -->
+<div class="bg-red-950/20 border border-red-500/20 rounded-xl p-6">
+  <div class="flex items-start space-x-3">
+    <div class="w-8 h-8 bg-red-500/10 border border-red-500/20 rounded-lg flex items-center justify-center shrink-0">
+      <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+    </div>
+    <div>
+      <p class="text-sm font-medium text-red-300">Generation Failed</p>
+      <p class="text-xs text-red-400/80 mt-1 font-mono">{{ error }}</p>
+    </div>
+  </div>
+</div>
+{% endif %}

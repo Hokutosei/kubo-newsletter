@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Kubo Infographic Card</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'Noto Sans JP', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              yellow: '#FFCC00',
+              dark: '#0B0F19',
+              slate: '#1E293B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #05070C;
+    }
+    
+    /* Theme color variables */
+    {% if theme == 'cyan' %}
+    :root { --accent: #06B6D4; --accent-light: #22D3EE; --accent-glow: rgba(6, 182, 212, 0.12); --accent-glow-strong: rgba(6, 182, 212, 0.25); --accent-from: #06B6D4; --accent-via: #0EA5E9; --accent-to: #38BDF8; --accent-border: rgba(6, 182, 212, 0.3); --accent-text: #22D3EE; --accent-bg: rgba(6, 182, 212, 0.1); --accent-ring-bg: #06B6D4; }
+    {% elif theme == 'violet' %}
+    :root { --accent: #8B5CF6; --accent-light: #A78BFA; --accent-glow: rgba(139, 92, 246, 0.12); --accent-glow-strong: rgba(139, 92, 246, 0.25); --accent-from: #8B5CF6; --accent-via: #7C3AED; --accent-to: #A78BFA; --accent-border: rgba(139, 92, 246, 0.3); --accent-text: #A78BFA; --accent-bg: rgba(139, 92, 246, 0.1); --accent-ring-bg: #8B5CF6; }
+    {% elif theme == 'emerald' %}
+    :root { --accent: #10B981; --accent-light: #34D399; --accent-glow: rgba(16, 185, 129, 0.12); --accent-glow-strong: rgba(16, 185, 129, 0.25); --accent-from: #10B981; --accent-via: #059669; --accent-to: #34D399; --accent-border: rgba(16, 185, 129, 0.3); --accent-text: #34D399; --accent-bg: rgba(16, 185, 129, 0.1); --accent-ring-bg: #10B981; }
+    {% elif theme == 'rose' %}
+    :root { --accent: #F43F5E; --accent-light: #FB7185; --accent-glow: rgba(244, 63, 94, 0.12); --accent-glow-strong: rgba(244, 63, 94, 0.25); --accent-from: #F43F5E; --accent-via: #E11D48; --accent-to: #FB7185; --accent-border: rgba(244, 63, 94, 0.3); --accent-text: #FB7185; --accent-bg: rgba(244, 63, 94, 0.1); --accent-ring-bg: #F43F5E; }
+    {% else %}
+    :root { --accent: #FFCC00; --accent-light: #FFD633; --accent-glow: rgba(255, 204, 0, 0.12); --accent-glow-strong: rgba(255, 204, 0, 0.25); --accent-from: #FFCC00; --accent-via: #F59E0B; --accent-to: #FCD34D; --accent-border: rgba(255, 204, 0, 0.3); --accent-text: #FFCC00; --accent-bg: rgba(255, 204, 0, 0.1); --accent-ring-bg: #FFCC00; }
+    {% endif %}
+
+    .grid-bg {
+      background-size: 35px 35px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    }
+    .gradient-glow-metrics {
+      background: radial-gradient(circle at 80% 20%, var(--accent-glow) 0%, transparent 60%);
+    }
+    .gradient-glow-workflow {
+      background: radial-gradient(circle at 20% 80%, var(--accent-glow) 0%, transparent 60%);
+    }
+    .accent-bar { background: linear-gradient(to right, var(--accent-from), var(--accent-via), var(--accent-to)); }
+    .accent-sidebar { background-color: var(--accent); }
+    .accent-text { color: var(--accent-text); }
+    .accent-border { border-color: var(--accent-border); }
+    .accent-bg { background-color: var(--accent-bg); }
+    .accent-ring { background-color: var(--accent-ring-bg); }
+  </style>
+</head>
+<body class="font-sans antialiased text-white flex items-center justify-center min-h-screen">
+
+  <!-- Main Card Container -->
+  <div id="infographic" class="w-[1000px] h-[600px] bg-[#0A0D14] p-8 flex flex-col justify-between relative overflow-hidden border border-slate-800 rounded-xl grid-bg {% if type == 'metrics' %}gradient-glow-metrics{% else %}gradient-glow-workflow{% endif %}">
+    
+    <!-- Top Accent Bar -->
+    <div class="absolute top-0 left-0 right-0 h-1.5 accent-bar"></div>
+
+    <!-- Header Section -->
+    <div class="flex justify-between items-start">
+      <div class="flex items-stretch">
+        <div class="w-1.5 accent-sidebar mr-4 rounded-full"></div>
+        <div>
+          <h1 class="text-3xl font-extrabold text-white tracking-wide leading-tight">
+            {{ title }}
+          </h1>
+          <p class="text-base text-slate-400 font-medium mt-0.5">
+            {{ subtitle }}
+          </p>
+        </div>
+      </div>
+      <!-- Logo Badge -->
+      <div class="flex flex-col items-end shrink-0">
+        <div class="bg-slate-900 border border-slate-700 px-3.5 py-1.5 rounded-lg flex items-center space-x-2 shadow-lg">
+          <div class="w-5 h-5 accent-ring text-slate-950 font-black rounded flex items-center justify-center text-xs shadow">K</div>
+          <span class="font-bold text-sm tracking-wide accent-text">kubo.hexabase.io</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD TYPE 1: METRICS COMPARISON -->
+    {% if type == 'metrics' %}
+    <div class="grid grid-cols-2 gap-6 my-4">
+      
+      <!-- Card: Before (Traditional) -->
+      <div class="bg-[#0D131F]/95 border border-red-500/20 rounded-xl p-5 relative overflow-hidden shadow-2xl backdrop-blur-sm">
+        <div class="absolute top-3 right-3 flex items-center space-x-1.5 bg-red-950/60 border border-red-500/30 px-2 py-0.5 rounded-full">
+          <div class="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse"></div>
+          <span class="text-[9px] text-red-400 font-bold uppercase tracking-wider">Warning</span>
+        </div>
+        
+        <h3 class="text-red-400 font-bold text-lg flex items-center space-x-2 border-b border-slate-800 pb-2 mb-3">
+          <span>❌</span>
+          <span>{{ metrics.before_label }}</span>
+        </h3>
+        
+        <div class="space-y-3">
+          <div class="flex justify-between items-center bg-slate-950/40 p-2.5 rounded-lg border border-slate-800/40">
+            <span class="text-slate-400 text-xs font-semibold">構築期間</span>
+            <span class="font-bold text-red-400 text-sm">{{ metrics.before_time }}</span>
+          </div>
+          <div class="flex justify-between items-center bg-slate-950/40 p-2.5 rounded-lg border border-slate-800/40">
+            <span class="text-slate-400 text-xs font-semibold">マニフェスト</span>
+            <span class="font-bold text-red-400 text-sm">{{ metrics.before_yaml }}</span>
+          </div>
+          <div class="flex justify-between items-center bg-slate-950/40 p-2.5 rounded-lg border border-slate-800/40">
+            <span class="text-slate-400 text-xs font-semibold">運用コスト</span>
+            <span class="font-bold text-red-400 text-sm">{{ metrics.before_cost }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card: After (Kubo) -->
+      <div class="bg-[#0D131F]/95 border accent-border rounded-xl p-5 relative overflow-hidden shadow-2xl backdrop-blur-sm">
+        <div class="absolute top-3 right-3 flex items-center space-x-1.5 accent-bg border accent-border px-2 py-0.5 rounded-full">
+          <div class="w-1.5 h-1.5 accent-sidebar rounded-full"></div>
+          <span class="text-[9px] accent-text font-bold uppercase tracking-wider">AI-Ready</span>
+        </div>
+        
+        <h3 class="accent-text font-bold text-lg flex items-center space-x-2 border-b border-slate-800 pb-2 mb-3">
+          <span>⚡</span>
+          <span>{{ metrics.after_label }}</span>
+        </h3>
+        
+        <div class="space-y-3">
+          <div class="flex justify-between items-center bg-slate-950/60 p-2.5 rounded-lg border border-slate-800/80">
+            <span class="text-slate-300 text-xs font-semibold">構築期間</span>
+            <span class="font-bold text-emerald-400 text-base">{{ metrics.after_time }}</span>
+          </div>
+          <div class="flex justify-between items-center bg-slate-950/60 p-2.5 rounded-lg border border-slate-800/80">
+            <span class="text-slate-300 text-xs font-semibold">マニフェスト</span>
+            <span class="font-bold text-emerald-400 text-base">{{ metrics.after_yaml }}</span>
+          </div>
+          <div class="flex justify-between items-center bg-slate-950/60 p-2.5 rounded-lg border border-slate-800/80">
+            <span class="text-slate-300 text-xs font-semibold">運用コスト</span>
+            <span class="font-bold text-emerald-400 text-base">{{ metrics.after_cost }}</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    {% endif %}
+
+    <!-- CARD TYPE 2: PROCESS FLOWCHART / WORKFLOW -->
+    {% if type == 'workflow' %}
+    <div class="grid grid-cols-3 gap-6 my-4">
+      {% for step in flowchart_steps %}
+      <div class="bg-[#0D131F]/90 border border-slate-800 rounded-xl p-5 relative overflow-hidden shadow-xl flex flex-col justify-between h-[300px]">
+        <!-- Big step indicator -->
+        <div class="absolute top-2 right-4 text-5xl font-black text-slate-800/40 font-sans tracking-tighter">
+          0{{ step.step }}
+        </div>
+        
+        <div class="z-10 mt-2">
+          <!-- Step Icon / Ring -->
+          <div class="w-8 h-8 rounded-full accent-ring text-slate-950 flex items-center justify-center font-bold text-sm mb-4 shadow">
+            {{ step.step }}
+          </div>
+          <h4 class="font-extrabold text-base text-white mb-2 tracking-wide border-b border-slate-800 pb-2">
+            {{ step.title }}
+          </h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            {{ step.desc }}
+          </p>
+        </div>
+        
+        <div class="text-[10px] accent-text font-semibold tracking-wider uppercase mt-4" style="opacity: 0.6">
+          Phase {{ step.step }}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- CARD TYPE 3: KEY STATISTICS SHOWCASE -->
+    {% if type == 'stats' %}
+    <div class="grid grid-cols-4 gap-5 my-4">
+      {% for stat in statistics %}
+      <div class="bg-[#0D131F]/90 border border-slate-800 rounded-xl p-5 relative overflow-hidden shadow-xl flex flex-col items-center justify-center text-center h-[300px]">
+        <!-- Background number watermark -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[80px] font-black accent-text" style="opacity: 0.04">{{ stat.value }}</div>
+        
+        <div class="z-10 flex flex-col items-center">
+          <div class="text-4xl font-black accent-text mb-3">{{ stat.value }}</div>
+          <div class="w-8 h-0.5 accent-sidebar rounded-full mb-3"></div>
+          <h4 class="font-bold text-sm text-white mb-2">{{ stat.label }}</h4>
+          <p class="text-[11px] text-slate-500 leading-relaxed">{{ stat.description }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- CARD TYPE 4: QUOTE / TESTIMONIAL CALLOUT -->
+    {% if type == 'quote' %}
+    <div class="my-4 flex flex-col items-center justify-center flex-1">
+      <div class="bg-[#0D131F]/90 border accent-border rounded-xl p-8 relative overflow-hidden shadow-2xl w-full max-w-[800px]">
+        <!-- Decorative quote mark -->
+        <div class="absolute -top-4 -left-2 text-[120px] font-black accent-text leading-none" style="opacity: 0.06">“</div>
+        
+        <div class="z-10 relative">
+          <svg class="w-8 h-8 accent-text mb-4" style="opacity: 0.4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+          </svg>
+          
+          <blockquote class="text-xl font-bold text-white leading-relaxed mb-4">
+            {{ quote_text }}
+          </blockquote>
+          
+          {% if attribution %}
+          <p class="text-sm accent-text font-medium">{{ attribution }}</p>
+          {% endif %}
+          
+          {% if highlight_stats %}
+          <div class="flex space-x-6 mt-6 pt-4 border-t border-slate-800/60">
+            {% for stat in highlight_stats %}
+            <div class="flex items-center space-x-2">
+              <span class="text-2xl font-black accent-text">{{ stat.value }}</span>
+              <span class="text-xs text-slate-400 font-medium">{{ stat.label }}</span>
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- CARD TYPE 5: TIMELINE / MILESTONES -->
+    {% if type == 'timeline' %}
+    <div class="my-4 relative">
+      <!-- Connecting line -->
+      <div class="absolute top-1/2 left-0 right-0 h-0.5 accent-sidebar" style="opacity: 0.3; transform: translateY(-50%);"></div>
+      
+      <div class="grid grid-cols-{{ milestones|length }} gap-4 relative z-10">
+        {% for ms in milestones %}
+        <div class="flex flex-col items-center text-center">
+          <!-- Node dot -->
+          <div class="w-10 h-10 rounded-full accent-ring border-2 border-[#0A0D14] flex items-center justify-center mb-3 shadow-lg">
+            <span class="text-xs font-black text-slate-950">{{ loop.index }}</span>
+          </div>
+          
+          <!-- Phase label -->
+          <div class="text-[9px] accent-text font-bold uppercase tracking-wider mb-1" style="opacity: 0.7">{{ ms.phase }}</div>
+          
+          <!-- Content card -->
+          <div class="bg-[#0D131F]/90 border border-slate-800 rounded-lg p-4 w-full shadow-xl">
+            <h4 class="font-bold text-sm text-white mb-1.5">{{ ms.title }}</h4>
+            <p class="text-[11px] text-slate-400 leading-relaxed">{{ ms.desc }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Footer Section -->
+    <div class="flex justify-between items-center border-t border-slate-800/80 pt-4 mt-2">
+      <div class="flex items-center space-x-3">
+        <div class="w-7 h-7 rounded accent-bar flex items-center justify-center font-black text-slate-950 text-xs">H</div>
+        <div>
+          <p class="text-[10px] text-slate-500 font-bold">Hexabase, Inc.</p>
+          <p class="text-[10px] text-slate-400 font-bold">企業向けマルチクラウド/オンプレミス対応コンテナサービス</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-6">
+        <div class="text-right">
+          <p class="text-[10px] text-slate-500">お問合せ・無料デモ</p>
+          <p class="text-xs font-bold accent-text">sales@hexabase.com</p>
+        </div>
+        <!-- Mock QR Code -->
+        <div class="w-8 h-8 bg-white p-0.5 rounded flex flex-col justify-between shrink-0 shadow-lg opacity-85">
+          <div class="flex justify-between h-[30%]">
+            <div class="w-[30%] h-full bg-slate-950"></div>
+            <div class="w-[30%] h-full bg-slate-950"></div>
+          </div>
+          <div class="flex justify-between h-[30%]">
+            <div class="w-[30%] h-full bg-slate-950"></div>
+            <div class="w-[30%] h-full bg-slate-950"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

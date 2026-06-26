@@ -1,0 +1,12 @@
+{
+  "id": "20260626_133201",
+  "timestamp": "2026-06-26T13:32:01.975637",
+  "subject": "Kubo の「ゼロトラスト」セキュリティ、コンテナの信頼性を 15 分で確保する",
+  "campaign_name": "kubo_2026-06_security-first",
+  "body_markdown": "2026 年、企業のデータ主権は「信頼」を問います。\n\n従来の K8s では、セキュリティポリシーの管理は SRE にとって絶望的な重荷でした。ネットワークポリシーの構築は数千行の YAML に依存し、コンプライアンスチェックは常時、監視が必要です。\n\nKubo は「セキュリティ・ファースト」を徹底。コンテナが起動する瞬間から、完全なゼロトラスト環境が構築されます。セキュリティ設定を YAML 管理ではなく、GUI 操作で直感的に完了します。\n\n[IMAGE_0]\n\nKubo は「セキュリティ・ファースト」を徹底。コンテナが起動する瞬間から、完全なゼロトラスト環境が構築されます。セキュリティ設定を YAML 管理ではなく、GUI 操作で直感的に完了します。\n\nセキュリティポリシーの管理は数千行の YAML に依存し、コンプライアンスチェックは常時、監視が必要です。\n\nKubo は「セキュリティ・ファースト」を徹底。コンテナが起動する瞬間から、完全なゼロトラスト環境が構築されます。セキュリティ設定を YAML 管理ではなく、GUI 操作で直感的に完了します。\n\n[IMAGE_1]\n\nKubo は「セキュリティ・ファースト」を徹底。コンテナが起動する瞬間から、完全なゼロトラスト環境が構築されます。セキュリティ設定を YAML 管理ではなく、GUI 操作で直感的に完了します。",
+  "body_html": "<p style='margin-bottom: 1rem; color: #E2E8F0;'>2026 年、企業のデータ主権は「信頼」を問います。</p>\n<br/>\n<p style='margin-bottom: 1rem; color: #E2E8F0;'>従来の K8s では、セキュリティポリシーの管理は SRE にとって絶望的な重荷でした。ネットワークポリシーの構築は数千行の YAML に依存し、コンプライアンスチェックは常時、監視が必要です。</p>\n<br/>\n<p style='margin-bottom: 1rem; color: #E2E8F0;'>Kubo は「セキュリティ・ファースト」を徹底。コンテナが起動する瞬間から、完全なゼロトラスト環境が構築されます。セキュリティ設定を YAML 管理ではなく、GUI 操作で直感的に完了します。</p>\n<br/>\n<p style='margin-bottom: 1rem; color: #E2E8F0;'><img src=\"/static/infographic_0.png\" alt=\"Kubo Infographic 0\" style=\"width: 100%; max-width: 560px; height: auto; display: block; margin: 25px auto; border-radius: 6px; border: 1px solid #334155;\" /></p>\n<br/>\n<p style='margin-bottom: 1rem; color: #E2E8F0;'>Kubo は「セキュリティ・ファースト」を徹底。コンテナが起動する瞬間から、完全なゼロトラスト環境が構築されます。セキュリティ設定を YAML 管理ではなく、GUI 操作で直感的に完了します。</p>\n<br/>\n<p style='margin-bottom: 1rem; color: #E2E8F0;'>セキュリティポリシーの管理は数千行の YAML に依存し、コンプライアンスチェックは常時、監視が必要です。</p>\n<br/>\n<p style='margin-bottom: 1rem; color: #E2E8F0;'>Kubo は「セキュリティ・ファースト」を徹底。コンテナが起動する瞬間から、完全なゼロトラスト環境が構築されます。セキュリティ設定を YAML 管理ではなく、GUI 操作で直感的に完了します。</p>\n<br/>\n<p style='margin-bottom: 1rem; color: #E2E8F0;'><img src=\"/static/infographic_1.png\" alt=\"Kubo Infographic 1\" style=\"width: 100%; max-width: 560px; height: auto; display: block; margin: 25px auto; border-radius: 6px; border: 1px solid #334155;\" /></p>\n<br/>\n<p style='margin-bottom: 1rem; color: #E2E8F0;'>Kubo は「セキュリティ・ファースト」を徹底。コンテナが起動する瞬間から、完全なゼロトラスト環境が構築されます。セキュリティ設定を YAML 管理ではなく、GUI 操作で直感的に完了します。</p>",
+  "image_paths": [
+    "/static/infographic_0.png",
+    "/static/infographic_1.png"
+  ]
+}

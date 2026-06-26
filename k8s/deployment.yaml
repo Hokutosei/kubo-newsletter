@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubo-newsletter
+  namespace: default
+  labels:
+    app: kubo-newsletter
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kubo-newsletter
+  template:
+    metadata:
+      labels:
+        app: kubo-newsletter
+    spec:
+      containers:
+        - name: kubo-newsletter
+          image: ghcr.io/OWNER/kubo-newsletter:latest
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: kubo-newsletter-secrets
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "500m"
+            limits:
+              memory: "2Gi"
+              cpu: "2"
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 60
+            timeoutSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 30
+            timeoutSeconds: 5
+          volumeMounts:
+            - name: static-storage
+              mountPath: /app/static
+      volumes:
+        - name: static-storage
+          emptyDir: {}
