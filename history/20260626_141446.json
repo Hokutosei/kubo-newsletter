@@ -1,9 +1,0 @@
-{
-  "id": "20260626_141446",
-  "timestamp": "2026-06-26T14:14:46.041024",
-  "subject": "Kubo で AI 推論コストを 60% 削減。2026 年 K8s 新基準",
-  "campaign_name": "kubo_2026-06_newsletter",
-  "body_markdown": "## 2026 年の AI インフラ革命：Kubernetes を再定義\n\n2026 年、生成 AI と大規模モデルの需要は指数関数的に増大しました。しかし、多くの組織は「インフラの準備」に時間を費やし、本質的な AI 開発に追いつけなくなっています。Kubo は、この「ボトルネック」を解消する AI ネイティブな基盤です。YAML の不要さは単なる利便性ではなく、AI エンジニアの生産性を 10 倍にするための鍵です。\n\n### 推論コストと効率の劇的変化\n\n従来のクラウド環境では、GPU の割り当てとスケールが複雑な YAML 設定に依存しており、コストと時間が増大します。Kubo は、この問題を完全に解消します。以下のインパクトを実証しています。",
-  "body_html": "<h2 style='color: #FFCC00; font-size: 1.5rem; margin-top: 2rem; margin-bottom: 0.75rem; border-bottom: 1px solid #334155; padding-bottom: 0.25rem;'>2026 年の AI インフラ革命：Kubernetes を再定義</h2>\n<br/>\n<p style='margin-bottom: 1rem; color: #E2E8F0;'>2026 年、生成 AI と大規模モデルの需要は指数関数的に増大しました。しかし、多くの組織は「インフラの準備」に時間を費やし、本質的な AI 開発に追いつけなくなっています。Kubo は、この「ボトルネック」を解消する AI ネイティブな基盤です。YAML の不要さは単なる利便性ではなく、AI エンジニアの生産性を 10 倍にするための鍵です。</p>\n<br/>\n<h3 style='color: #FFCC00; font-size: 1.25rem; margin-top: 1.5rem; margin-bottom: 0.5rem;'>推論コストと効率の劇的変化</h3>\n<br/>\n<p style='margin-bottom: 1rem; color: #E2E8F0;'>従来のクラウド環境では、GPU の割り当てとスケールが複雑な YAML 設定に依存しており、コストと時間が増大します。Kubo は、この問題を完全に解消します。以下のインパクトを実証しています。</p>",
-  "image_paths": []
-}
